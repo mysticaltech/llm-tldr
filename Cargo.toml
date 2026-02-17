@@ -1,0 +1,3 @@
+[workspace]
+members = ["llm-tldr-rs"]
+resolver = "2"

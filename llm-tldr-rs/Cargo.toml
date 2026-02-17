@@ -1,0 +1,33 @@
+[package]
+name = "llm-tldr-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Rust-native codebase summarization and structural analysis CLI"
+license = "AGPL-3.0"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive", "env"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.44", features = ["rt-multi-thread", "macros", "fs", "io-util", "time"] }
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "json", "env-filter"] }
+walkdir = "2"
+regex = "1"
+toml = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+sha2 = "0.10"
+
+[dev-dependencies]
+assert_cmd = "2"
+predicates = "3"
+proptest = "1"
+insta = { version = "1.42", features = ["json"] }
+criterion = { version = "0.5", features = ["html_reports"] }
+tempfile = "3"
+serial_test = "3"
+
+[[bench]]
+name = "search_bench"
+harness = false
